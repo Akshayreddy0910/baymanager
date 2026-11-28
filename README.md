@@ -1,161 +1,36 @@
-# 🚗 Bay Manager – Smart Garage Service Management System
+# BayManager
 
-## 📌 Overview
+BayManager is a web-based vehicle service and garage management system. It brings customers, mechanics and garage admins into one place, replacing the manual record-keeping that makes bookings, repair work and billing hard to track.
 
-Bay Manager is a web-based application designed to automate and efficiently manage the operations of a vehicle service garage. Traditional garage systems rely on manual processes, which often lead to inefficiencies, poor record management, and lack of real-time tracking.
+## What it does
 
-This system provides a centralized digital platform to manage customers, vehicles, bookings, job cards, invoices, payments, and feedback.
+A customer books a service for their vehicle. The admin turns the booking into a job card and assigns it to a mechanic. Once the work is done, the admin raises an invoice, the customer pays online and then rates the service.
 
----
+```mermaid
+flowchart LR
+    A[Customer books a service] --> B[Admin creates a job card and assigns staff]
+    B --> C[Staff completes the work]
+    C --> D[Admin generates an invoice]
+    D --> E[Customer pays online]
+    E --> F[Customer leaves feedback]
+```
 
-## 🎯 Key Features
+## Who uses it
 
-- Role-Based Access Control (Admin, Staff, Customer)
-- Service Booking and Tracking
-- Job Card Management System
-- Invoice Generation and Payment Handling
-- 💳 Stripe Payment Integration (Test Mode)
-- 🔔 In-App Notification System
-- ⭐ Customer Feedback System
-- Reports and Analytics Dashboard
+**Admins** manage customers, vehicles, staff and bookings, create and assign job cards, generate invoices, review feedback, and view revenue and service reports.
 
----
+**Staff** see the job cards assigned to them, update their progress and check their ratings.
 
-## 👥 User Roles
+**Customers** add their vehicles, book services, track progress, pay invoices and give feedback.
 
-### 👨‍💼 Admin
-- Manage customers and vehicles
-- View and manage bookings
-- Create and assign job cards
-- Generate invoices and track payments
-- View customer feedback and reports
+## Highlights
 
----
+- Separate dashboards and permissions for each role
+- Live updates as bookings and job cards change
+- Email when a booking is confirmed and when the service is completed
+- Online card payments through Stripe (test mode)
+- Ratings for both the garage and the mechanic
 
-### 🔧 Staff
-- View assigned job cards
-- Update job status (In Progress / Completed)
-- Monitor tasks
-- View performance ratings
+## How it is built
 
----
-
-### 👤 Customer
-- Register and login
-- Add and manage vehicles
-- Book services
-- Track service progress
-- View invoices and make payments
-- Submit feedback
-
----
-
-## 🧩 Modules
-
-### Admin Modules
-- Dashboard
-- Customer Management
-- Vehicle Management
-- Booking Management
-- Job Card Management
-- Staff Management
-- Invoice Management
-- Feedback Management
-- Reports & Analytics
-
----
-
-### Customer Modules
-- Dashboard
-- My Vehicles
-- Book Service
-- My Bookings
-- Invoices & Payment
-- Feedback
-
----
-
-### Staff Modules
-- Dashboard
-- My Job Cards
-- My Ratings
-
----
-
-## 🏗 System Architecture
-
-The system follows a **three-tier architecture**:
-
-- Frontend → React.js  
-- Backend → Node.js + Express.js  
-- Database → MongoDB Atlas  
-
-Communication is handled using REST APIs.
-
----
-
-## 💻 Technologies Used
-
-- React.js  
-- Node.js  
-- Express.js  
-- MongoDB Atlas  
-- Stripe API  
-- JWT Authentication  
-- Tailwind CSS  
-- Axios  
-
----
-
-## 💳 Payment Integration
-
-Stripe (test mode) is used for secure payments.
-
-**Test Card Details:**
-- Card Number: 4242 4242 4242 4242  
-- Expiry: Any future date  
-- CVV: Any 3 digits  
-
----
-
-## 🔔 Notification System
-
-- Booking confirmation notifications  
-- Job assignment notifications  
-- Payment status updates  
-
----
-
-## ⭐ Feedback System
-
-- Customers can submit feedback after service  
-- Admin can view and analyze feedback  
-- Helps improve service quality  
-
----
-
-## 🔄 System Workflow
-
-Customer → Books Service  
-↓  
-Admin → Creates Job Card → Assigns Staff  
-↓  
-Staff → Completes Service  
-↓  
-Admin → Generates Invoice  
-↓  
-Customer → Makes Payment  
-↓  
-System → Sends Notifications  
-
----
-
-## 📁 Project Structure
-2. Backend Setup
-cd server
-npm install
-npm start
-3. Frontend Setup
-cd client
-npm install
-npm run dev
+The front end is a React app styled with Tailwind CSS. It talks to a Node.js and Express REST API backed by MongoDB. Sign-in uses JSON Web Tokens, live updates use Socket.IO and payments use Stripe.
